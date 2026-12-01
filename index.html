@@ -58,6 +58,7 @@ button:disabled{opacity:.4;cursor:default}
 .st h3{margin:0 0 10px 8px;font:700 16px "Bricolage Grotesque",system-ui,sans-serif}
 .br{display:block;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;font-size:13px}
 .br:hover{background:var(--bg)}
+.mr{margin:6px 8px 0;padding:6px 0;border:0;background:none;color:var(--ac);font-size:13px;font-weight:600}
 .bl{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
 .bl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl b{font-weight:700}
@@ -68,7 +69,7 @@ button:disabled{opacity:.4;cursor:default}
 .r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
 .r:hover{border-color:var(--ac)}
 .n{display:grid;place-content:center;align-self:start;height:72px;border-radius:12px;background:var(--pr);color:#fff;text-align:center;line-height:1}
-.n b{font-weight:800;letter-spacing:-.03em;color:var(--go)}
+.n b{font-size:calc(var(--f,28)*1px);font-weight:800;letter-spacing:-.03em;color:var(--go)}
 .n span{margin-top:4px;font-size:11px;opacity:.8}
 h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
 .i{margin:2px 0 12px;color:var(--mu);font-size:14px}
@@ -86,13 +87,34 @@ h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01e
 .d p{margin:0;font-size:14px;overflow-wrap:anywhere}
 .em{padding:40px 16px;text-align:center;color:var(--mu)}
 .pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:22px 0;color:var(--mu);font-size:13px}
+.dn{display:none}
 @media(max-width:859px){
-  .w{grid-template-columns:1fr;gap:16px}
-  aside{position:static;max-height:none}
-  #fw>summary{display:block;list-style:none;cursor:pointer;padding:12px 0;font-weight:600}
-  #sum{text-align:left}
+  .hi{padding:20px 16px 22px;gap:8px 24px}
+  h1{font-size:32px}
+  #meta{margin-top:6px;font-size:12px}
+  #sum{text-align:left;font-size:15px}#sum b{font-size:24px}
+  .w{grid-template-columns:1fr;gap:12px;padding-top:12px}
+  aside{position:sticky;top:0;z-index:10;max-height:none;overflow:visible;margin:0 -16px;padding:8px 16px;background:var(--bg);border:0;border-radius:0}
+  #fw>summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:600;list-style:none;cursor:pointer}
+  #fw>summary::-webkit-details-marker{display:none}
+  #fw>summary::after{content:"+";color:var(--mu)}
+  #fw[open]>summary::after{content:"Tutup";font-size:13px;color:var(--ac)}
+  body.fo{overflow:hidden}
+  body.fo aside{position:fixed;inset:0;z-index:50;margin:0;overflow:auto;padding:8px 16px 0}
+  body.fo #fw>summary{position:sticky;top:0;z-index:2}
+  .dn{display:block;position:sticky;bottom:0;padding:12px 0;background:var(--bg)}
+  #done{width:100%;min-height:46px;border:0;background:var(--pr);color:#fff}
+  input:not([type=checkbox]),select{min-height:42px;font-size:16px}
+  .ms label.c{padding:7px 0}
+  .tb{width:100%}.tb button{flex:1;min-height:40px}
+  .so{width:100%}.so label{flex:1;min-width:0}
+  .r{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}
+  .n{height:52px}.n b{font-size:calc(var(--f,28)*.8px)}
+  .k{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr 1fr}.tl b{font-size:20px}
+  .sg{grid-template-columns:1fr}
+  .pg button{min-height:44px}
 }
-@media(max-width:480px){.r{grid-template-columns:56px minmax(0,1fr);gap:12px}.n{height:56px}.top,.so,.top label{width:100%}}
 </style>
 </style>
 </head>
@@ -120,6 +142,7 @@ h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01e
       <label>STR<select class="fi" id="str"><option value="">Semua</option><option value="1">Wajib</option><option value="0">Tidak wajib / tidak disebut</option></select></label>
       <label>Disabilitas<select class="fi" id="dis"><option value="">Semua</option><option value="1">Ya</option><option value="0">Tidak / tidak disebut</option></select></label></div>
     <div class="g"><button id="reset">Reset filter</button></div>
+    <div class="dn"><button id="done">Lihat hasil</button></div>
   </details>
 </aside>
 <main>
@@ -150,7 +173,7 @@ let D,R,L={},view=[],page=0;
 const terms=v=>v.toLowerCase().split(/\s+/).filter(Boolean);
 const flag=(tbl,ts)=>{if(!ts.length)return null;const f=new Uint8Array(tbl.length);
   for(let i=0;i<tbl.length;i++){const x=tbl[i];f[i]=ts.every(t=>x.includes(t))?1:0}return f};
-const MS={};let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(apply,150)};
+const MS={},EX={};let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(apply,150)};
 
 function ms(key,title,items){
   const el=$('#m-'+key),sel=new Set();
@@ -187,7 +210,7 @@ function apply(){
   const num={jml:8,gmax:12,gmin:11,umax:10}[sk];
   if(num!==undefined)view.sort((a,b)=>dir*((a[num]||0)-(b[num]||0)));
   else{const t=sk==='jab'?L.jab:L.ins,c=sk==='jab'?3:0;view.sort((a,b)=>dir*(t[a[c]]<t[b[c]]?-1:t[a[c]]>t[b[c]]?1:0))}
-  page=0;render();stats();save();
+  page=0;render();stats();save();$('#done').textContent=`Lihat ${view.length.toLocaleString('id-ID')} formasi`;
   const a=[...document.querySelectorAll('#fw .fi')].filter(e=>e.type==='checkbox'?e.checked:e.value!==e.options?.[0]?.value&&e.value!=='').length+Object.values(MS).filter(m=>m.sel.size).length;
   $('#reset').textContent=a?`Reset ${a} filter`:'Reset filter';
   $('#fw>summary').textContent=a?`Filter (${a})`:'Filter';
@@ -203,15 +226,15 @@ function stats(){
     if(r[11]!=null&&r[12]!=null){sw+=(r[11]+r[12])/2*r[8];sk+=r[8]}
     add(A[0],r[0],r[8]);add(A[1],r[3],r[8]);add(A[2],r[1],r[8]);
     for(const t of D.grp[r[4]].split(' | '))if(t)add(A[3],t,r[8])}
-  const top=m=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const bars=(key,title,m,lab)=>{const arr=top(m),mx=arr.length?arr[0][1]:1;
-    return `<div class="st"><h3>${title}</h3>${arr.map(([i,v])=>`<button class="br${MS[key].sel.has(''+i)?' on':''}" data-k="${key}" data-v="${esc(i)}"><span class="bl"><span>${esc(lab(i))}</span><b>${fmt(v)}</b></span><i style="--w:${v/mx*100}%"></i></button>`).join('')||'<p class="mu">–</p>'}</div>`};
+    const bars=(key,title,m,lab,lim=1e9)=>{const all=[...m].sort((a,b)=>b[1]-a[1]),arr=EX[key]?all:all.slice(0,lim),mx=all.length?all[0][1]:1;
+    return `<div class="st"><h3>${title}</h3>${arr.map(([i,v])=>`<button class="br${MS[key].sel.has(''+i)?' on':''}" data-k="${key}" data-v="${esc(i)}" title="${esc(lab(i))}"><span class="bl"><span>${esc(lab(i))}</span><b>${fmt(v)}</b></span><i style="--w:${v/mx*100}%"></i></button>`).join('')||'<p class="mu">–</p>'}${all.length>lim?`<button class="mr" data-x="${key}">${EX[key]?'Ringkas':`Tampilkan semua (${all.length})`}</button>`:''}</div>`};
   $('#stat').innerHTML=`<div class="tl"><div><small>Gaji terendah</small><b>${rj(lo)}</b></div><div><small>Gaji tertinggi</small><b>${rj(hi)}</b></div><div><small>Rata-rata gaji</small><b>${rj(sk?sw/sk:null)}</b></div><div><small>Kuota wajib STR</small><b>${tot?Math.round(str/tot*100):0}%</b></div></div>
-  <div class="sg">${bars('ins','Kuota per instansi',A[0],i=>D.ins[i])}${bars('jab','Jabatan terbanyak',A[1],i=>nc(D.jab[i]))}${bars('frm','Kuota per formasi',A[2],i=>nc(D.frm[i]))}${bars('jj','Kuota per jenjang',A[3],i=>i)}</div>`;
+  <div class="sg">${bars('ins','Kuota per instansi',A[0],i=>D.ins[i])}${bars('jab','Jabatan terbanyak',A[1],i=>nc(D.jab[i]),10)}${bars('frm','Kuota per formasi',A[2],i=>nc(D.frm[i]))}${bars('jj','Kuota per jenjang',A[3],i=>i)}</div>`;
 }
 document.querySelectorAll('.tb button').forEach(b=>b.onclick=()=>{document.body.dataset.tab=b.dataset.t;
   document.querySelectorAll('.tb button').forEach(x=>x.classList.toggle('on',x===b))});
-$('#stat').addEventListener('click',e=>{const b=e.target.closest('.br');if(!b)return;const m=MS[b.dataset.k],v=b.dataset.v;
+$('#stat').addEventListener('click',e=>{const x=e.target.closest('.mr');if(x){EX[x.dataset.x]=!EX[x.dataset.x];stats();return}
+  const b=e.target.closest('.br');if(!b)return;const m=MS[b.dataset.k],v=b.dataset.v;
   m.sel.has(v)?m.sel.delete(v):m.sel.add(v);m.sync();m.draw();apply()});
 
 function save(){const p=new URLSearchParams();
@@ -227,7 +250,7 @@ function render(){
   $('#sum').innerHTML=`<b>${fmt(view.length)}</b> formasi dengan <b>${fmt(view.reduce((s,r)=>s+r[8],0))}</b> kuota`;
   $('#list').innerHTML=view.slice(page*PS,page*PS+PS).map(r=>{
     const t=[r[13]?'Wajib STR':'',r[7]?'Disabilitas':''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-    return `<article class="r"><div class="n"><b style="font-size:${String(r[8]).length>4?19:String(r[8]).length>3?23:28}px">${r[8]}</b><span>kuota</span></div><div>
+    return `<article class="r"><div class="n"><b style="--f:${String(r[8]).length>4?19:String(r[8]).length>3?23:28}">${r[8]}</b><span>kuota</span></div><div>
       <h2>${esc(nc(D.jab[r[3]]))}</h2><p class="i">${esc(D.ins[r[0]])}</p>
       <dl class="k"><div><dt>Gaji</dt><dd>${pay(r)}</dd></div><div><dt>Usia</dt><dd>${r[9]}–${r[10]}</dd></div>
       <div><dt>Jenjang</dt><dd>${esc(D.grp[r[4]].replaceAll(' | ',', ')||'Tidak tercantum')}</dd></div>
@@ -260,6 +283,9 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 }).catch(e=>$('#meta').textContent='data.json gagal dimuat. Buka lewat server http, bukan file://. '+e);
 
 if(matchMedia('(min-width:860px)').matches)$('#fw').open=true;
+const mob=matchMedia('(max-width:859px)'),fo=()=>document.body.classList.toggle('fo',$('#fw').open&&mob.matches);
+$('#fw').addEventListener('toggle',fo);mob.addEventListener('change',fo);
+$('#done').onclick=()=>{$('#fw').open=false};
 document.querySelectorAll('.fi').forEach(e=>e.addEventListener(e.tagName==='INPUT'&&e.type!=='checkbox'?'input':'change',deb));
 $('#reset').onclick=()=>{document.querySelectorAll('#fw .fi').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});
   Object.values(MS).forEach(m=>m.reset());apply()};

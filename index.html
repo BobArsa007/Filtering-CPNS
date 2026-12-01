@@ -4,96 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CASN 2026 Explorer</title>
+<meta name="description" content="Cari dan bandingkan formasi seleksi CASN 2026 berdasarkan jabatan, instansi, lokasi, program studi, gaji, dan usia.">
+<meta name="theme-color" content="#0f2747">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f6;--sf:#fff;--tx:#14233a;--mu:#5b6b82;--ln:#d9e0ea;--pr:#12305a;--ac:#1a5fd0;--go:#f5b53a;--tg:#e7edf6;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1420;--sf:#142034;--tx:#e6ecf5;--mu:#92a2ba;--ln:#24344d;--pr:#16355f;--ac:#7fb0ff;--tg:#1f2f48}}
+:root{
+  --ink:#0f2747;--hero:#0f2747;
+  --bg:#edf2f7;--sf:#fff;--sf2:#f6f9fc;
+  --tx:#13243b;--mu:#5a6c83;--ln:#d9e2ec;
+  --ac:#1f5fd6;--acS:#e6eefc;
+  --kn:#f2b230;--knS:#fff3d3;--nb:#0f2747;
+  --str:#c9372c;--dis:#0f7a66;
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){:root{
+  --hero:#0c2140;
+  --bg:#09131f;--sf:#101d2e;--sf2:#0c1826;
+  --tx:#e7eef8;--mu:#91a2b9;--ln:#223249;
+  --ac:#86b4ff;--acS:#16284a;
+  --kn:#f4bb45;--knS:#2d2310;--nb:#f7d587;
+  --str:#f08a80;--dis:#6fd3bd;
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Public Sans",system-ui,sans-serif}
-h1,h2,.n b,#sum{font-family:"Bricolage Grotesque",system-ui,sans-serif}
-.hd{background:var(--pr);color:#fff}
-.hi{max-width:1180px;margin:0 auto;padding:30px 16px 32px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
-h1{margin:0;font-size:42px;line-height:1;font-weight:800;letter-spacing:-.035em}
-#meta{margin:8px 0 0;font-size:13px;opacity:.75}
-#sum{font-size:18px;font-weight:500;text-align:right}
-#sum b{font-size:32px;font-weight:800;color:var(--go);letter-spacing:-.02em}
-.w{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,.brand,.q b,.tl b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.hero{position:relative;background:var(--hero);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23fff' stroke-width='1.4'%3E%3Cellipse cx='32' cy='16' rx='8' ry='16'/%3E%3Cellipse cx='32' cy='48' rx='8' ry='16'/%3E%3Cellipse cx='16' cy='32' rx='16' ry='8'/%3E%3Cellipse cx='48' cy='32' rx='16' ry='8'/%3E%3C/svg%3E") 0 0/64px 64px;
+  -webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 100%);mask-image:linear-gradient(100deg,transparent 35%,#000 100%)}
+.hero :focus-visible{outline-color:var(--kn)}
+.hi{position:relative;max-width:1180px;margin:0 auto;padding:22px 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.01em}
+#meta{margin:0;font-size:13px;opacity:.7}
+.hero h1{margin:56px 0 0;max-width:760px;font-size:clamp(34px,5.4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin:16px 0 0;max-width:560px;font-size:17px;line-height:1.5;opacity:.82}
+.search{display:flex;align-items:center;gap:10px;max-width:680px;margin-top:28px;padding:5px 8px 5px 18px;background:var(--sf);color:var(--tx);border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55)}
+.search:focus-within{box-shadow:0 0 0 3px var(--kn),0 18px 40px -20px rgba(0,0,0,.55)}
+.search .ic{color:var(--mu)}
+.search input.fi{flex:1;min-width:0;width:auto;margin:0;padding:13px 4px;border:0;border-radius:0;background:none;outline:none;font-size:17px;color:var(--tx)}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px}
+.try span{opacity:.7}
+.try button{padding:4px 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;background:none;color:#fff;font-size:13px;font-weight:500}
+.try button:hover{background:rgba(255,255,255,.12)}
+#sum{margin:20px 0 0;font-size:15px}
+#sum b{font-weight:700;color:var(--kn)}
+
+/* layout */
+.w{max-width:1180px;margin:0 auto;padding:28px 16px 40px;display:grid;grid-template-columns:292px minmax(0,1fr);gap:24px;align-items:start}
 aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:2px 16px}
 #fw>summary{display:none}
 .g{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--ln)}
 .g:first-of-type{border-top:0}
-.g h3{margin:0;font-size:13px;font-weight:600}
+.g h3{margin:0;font-size:14px;font-weight:700}
 label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mu)}
 label.c{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;color:var(--tx)}
-input:not([type=checkbox]),select{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:var(--tx)}
+input:not([type=checkbox]),select{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);font:inherit;color:var(--tx)}
+input:not([type=checkbox]):focus,select:focus{border-color:var(--ac)}
 input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
-button{font:inherit;font-weight:500;padding:8px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);cursor:pointer}
+button{font:inherit;font-weight:500;padding:8px 16px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--tx);cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 #reset{width:100%}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mu{margin:0;font-size:12px;color:var(--mu)}
-.ms{border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
-.ms>summary{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;cursor:pointer;font-size:14px;list-style:none}
+.ms{border:1px solid var(--ln);border-radius:10px;background:var(--sf2)}
+.ms>summary{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;cursor:pointer;font-size:14px;list-style:none}
 .ms>summary::-webkit-details-marker{display:none}
 .ms em{font-style:normal;font-size:13px;color:var(--mu)}.ms em.on{color:var(--ac);font-weight:600}
 .ms>input:not([type=checkbox]){width:calc(100% - 20px);margin:0 10px 6px;background:var(--sf)}
 .ms>div{max-height:220px;overflow:auto;padding:0 10px 8px}
 .ms label.c{padding:3px 0;font-size:13px;align-items:flex-start}
 .ms label.c span{flex:1}.ms small{color:var(--mu)}
-.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:12px}
+
+/* toolbar */
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:14px;scroll-margin-top:72px}
 .so{display:flex;gap:8px}.so label{min-width:150px}
-.tb{display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
-.tb button{border:0;background:none;padding:6px 18px;border-radius:7px;color:var(--mu)}
-.tb button.on{background:var(--pr);color:#fff}
+.tb{display:flex;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.tb button{border:0;background:none;padding:7px 20px;border-radius:8px;color:var(--mu)}
+.tb button.on{background:var(--ink);color:#fff}
+@media(prefers-color-scheme:dark){.tb button.on{background:var(--ac);color:#09131f}}
 [data-tab=stat] .list,[data-tab=stat] .pg,[data-tab=stat] .so,[data-tab=list] #stat{display:none}
+
+/* listing: each formation is a ticket, the stub carries the quota */
+.list{display:grid;gap:12px}
+.r{--s:96px;position:relative;display:grid;grid-template-columns:var(--s) minmax(0,1fr);background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.r:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.r::before,.r::after{content:"";position:absolute;left:calc(var(--s) - 9px);z-index:1;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--ln)}
+.r::before{top:-9px;clip-path:inset(50% 0 0 0)}
+.r::after{bottom:-9px;clip-path:inset(0 0 50% 0)}
+.r:hover::before,.r:hover::after{border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 6px;background:var(--knS);border-right:2px dashed color-mix(in srgb,var(--kn) 55%,var(--ln));border-radius:13px 0 0 13px;text-align:center}
+.q b{font-size:calc(var(--f,32)*1px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--nb)}
+.q span{font-size:12px;font-weight:600;color:var(--nb);opacity:.7}
+.bd{min-width:0;padding:18px 20px 16px}
+h2{margin:0;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.i{display:flex;gap:7px;align-items:flex-start;margin:5px 0 0;color:var(--mu);font-size:14px}
+.i .ic{margin-top:2px}
+.ic{flex:none;width:17px;height:17px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 18px;margin:16px 0 0}
+.k>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.k .ic{grid-row:1/3;width:20px;height:20px;color:var(--ac)}
+.k dt{font-size:12px;color:var(--mu)}
+.k dd{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.t,.pr{display:flex;flex-wrap:wrap;gap:8px}
+.t{margin-top:14px}
+.t span{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border:1px solid var(--ln);border-radius:99px;font-size:12px;font-weight:500}
+.t span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.t .str{--c:var(--str)}.t .dis{--c:var(--dis)}
+.pr span{padding:2px 8px;border-radius:6px;background:var(--acS);font-size:12px}
+.d{margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}
+.d summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--ac);font-weight:600;font-size:14px;list-style:none}
+.d summary::-webkit-details-marker{display:none}
+.d summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.d[open] summary::after{margin-top:3px;transform:rotate(-135deg)}
+.d h4{margin:14px 0 4px;font-size:12px;font-weight:600;color:var(--mu)}
+.d p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.em{padding:48px 16px;text-align:center;color:var(--mu);background:var(--sf);border:1px dashed var(--ln);border-radius:14px}
+.em b{display:block;font-size:16px;color:var(--tx)}
+.em p{margin:6px 0 16px}
+.sk{height:150px;border:1px solid var(--ln);border-radius:14px;background:linear-gradient(90deg,var(--sf) 30%,var(--sf2) 50%,var(--sf) 70%) 0 0/200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}.d summary::after{transition:none}}
+.pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:24px 0 0;color:var(--mu);font-size:13px}
+
+/* statistics */
 .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
 .tl div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
 .tl small{display:block;font-size:13px;color:var(--mu)}
-.tl b{display:block;margin-top:4px;font:800 24px/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.tl b{display:block;margin-top:4px;font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .st{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px 12px}
 .st h3{margin:0 0 10px 8px;font:700 16px "Bricolage Grotesque",system-ui,sans-serif}
 .br{display:block;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;font-size:13px}
-.br:hover{background:var(--bg)}
+.br:hover{background:var(--sf2)}
 .mr{margin:6px 8px 0;padding:6px 0;border:0;background:none;color:var(--ac);font-size:13px;font-weight:600}
-.bl{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.bl{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
 .bl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl b{font-weight:700}
-.br i{display:block;height:6px;border-radius:3px;background:var(--tg)}
+.br i{display:block;height:6px;border-radius:3px;background:var(--acS)}
 .br i::after{content:"";display:block;height:100%;width:var(--w);border-radius:3px;background:var(--ac)}
-.br.on i::after{background:var(--go)}
-.list{display:grid;gap:10px}
-.r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
-.r:hover{border-color:var(--ac)}
-.n{display:grid;place-content:center;align-self:start;height:72px;border-radius:12px;background:var(--pr);color:#fff;text-align:center;line-height:1}
-.n b{font-size:calc(var(--f,28)*1px);font-weight:800;letter-spacing:-.03em;color:var(--go)}
-.n span{margin-top:4px;font-size:11px;opacity:.8}
-h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.i{margin:2px 0 12px;color:var(--mu);font-size:14px}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
-.k dt{font-size:12px;color:var(--mu)}
-.k dd{margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere}
-.t,.pr{display:flex;flex-wrap:wrap;gap:6px}
-.t{margin-top:12px}
-.t span,.pr span{background:var(--tg);border-radius:6px;padding:2px 8px;font-size:12px}
-.d{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
-.d summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14px;list-style:none}
-.d summary::-webkit-details-marker{display:none}
-.d summary::after{content:" +"}.d[open] summary::after{content:" \2212"}
-.d h4{margin:14px 0 4px;font-size:12px;font-weight:500;color:var(--mu)}
-.d p{margin:0;font-size:14px;overflow-wrap:anywhere}
-.em{padding:40px 16px;text-align:center;color:var(--mu)}
-.pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:22px 0;color:var(--mu);font-size:13px}
+.br.on i::after{background:var(--kn)}
+
+.ft{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--mu);font-size:13px}
+.ft p{margin:0;padding-top:20px;border-top:1px solid var(--ln);max-width:640px}
 .dn{display:none}
+
 @media(max-width:859px){
-  .hi{padding:20px 16px 22px;gap:8px 24px}
-  h1{font-size:32px}
-  #meta{margin-top:6px;font-size:12px}
-  #sum{text-align:left;font-size:15px}#sum b{font-size:24px}
-  .w{grid-template-columns:1fr;gap:12px;padding-top:12px}
+  .hi{padding:18px 16px 28px}
+  .hero h1{margin-top:36px}
+  .lead{font-size:16px}
+  .search{margin-top:22px}
+  .try{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .try::-webkit-scrollbar{display:none}
+  .try *{flex:none}
+  .w{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
   aside{position:sticky;top:0;z-index:10;max-height:none;overflow:visible;margin:0 -16px;padding:8px 16px;background:var(--bg);border:0;border-radius:0}
   #fw>summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:600;list-style:none;cursor:pointer}
   #fw>summary::-webkit-details-marker{display:none}
@@ -103,42 +174,57 @@ h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01e
   body.fo aside{position:fixed;inset:0;z-index:50;margin:0;overflow:auto;padding:8px 16px 0}
   body.fo #fw>summary{position:sticky;top:0;z-index:2}
   .dn{display:block;position:sticky;bottom:0;padding:12px 0;background:var(--bg)}
-  #done{width:100%;min-height:46px;border:0;background:var(--pr);color:#fff}
+  #done{width:100%;min-height:46px;border:0;background:var(--ink);color:#fff}
   input:not([type=checkbox]),select{min-height:42px;font-size:16px}
+  .search input.fi{font-size:17px}
   .ms label.c{padding:7px 0}
   .tb{width:100%}.tb button{flex:1;min-height:40px}
   .so{width:100%}.so label{flex:1;min-width:0}
-  .r{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}
-  .n{height:52px}.n b{font-size:calc(var(--f,28)*.8px)}
-  .k{grid-template-columns:1fr 1fr}
-  .tl{grid-template-columns:1fr 1fr}.tl b{font-size:20px}
-  .sg{grid-template-columns:1fr}
+  .r{--s:74px}
+  .q{padding:14px 4px}
+  .q b{font-size:calc(var(--f,32)*.8px)}
+  .bd{padding:14px 14px 12px}
+  h2{font-size:17px}
+  .k{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl b{font-size:20px}
+  .sg{grid-template-columns:minmax(0,1fr)}
   .pg button{min-height:44px}
 }
-</style>
+@media(max-width:359px){.k>div{grid-template-columns:minmax(0,1fr)}.k .ic{display:none}}
 </style>
 </head>
 <body data-tab="list">
-<header class="hd"><div class="hi"><div><h1>CASN 2026</h1><p id="meta">Memuat data…</p></div><div id="sum"></div></div></header>
+<header class="hero"><div class="hi">
+  <div class="bar"><span class="brand">CASN 2026 Explorer</span><p id="meta">Memuat data…</p></div>
+  <h1>Temukan formasi CASN 2026 yang cocok untukmu</h1>
+  <p class="lead">Cari berdasarkan jabatan atau instansi, lalu persempit dengan lokasi, program studi, gaji, dan usia.</p>
+  <div class="search" role="search">
+    <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <label class="sr" for="q">Cari jabatan atau instansi</label>
+    <input class="fi" id="q" type="search" placeholder="Cari jabatan atau instansi" autocomplete="off">
+  </div>
+  <div class="try"><span>Coba cari:</span><button type="button" data-q="statistisi">statistisi</button><button type="button" data-q="dosen">dosen</button><button type="button" data-q="analis">analis</button><button type="button" data-q="perawat">perawat</button></div>
+  <p id="sum" aria-live="polite"></p>
+</div></header>
+
 <div class="w">
 <aside>
   <details id="fw"><summary>Filter</summary>
-    <div class="g"><h3>Cari</h3>
-      <label>Jabatan atau instansi<input class="fi" id="q" placeholder="mis. statistisi"></label>
-      <label>Pencocokan<select class="fi" id="mode"><option value="all">Semua kata</option><option value="any">Salah satu kata</option></select></label>
+    <div class="g"><h3>Pencarian lanjutan</h3>
+      <label>Pencocokan kata<select class="fi" id="mode"><option value="all">Semua kata</option><option value="any">Salah satu kata</option></select></label>
       <label>Kecualikan kata<input class="fi" id="ex" placeholder="mis. dosen"></label>
       <label>Lokasi<input class="fi" id="lok" placeholder="mis. Semarang"></label>
-      <label>Ketik prodi<input class="fi" id="pen" placeholder="mis. informatika"></label>
+      <label>Program studi<input class="fi" id="pen" placeholder="mis. informatika"></label>
       <label>Kode jabatan<input class="fi" id="kode"></label>
       <label class="c"><input class="fi" type="checkbox" id="desc"> Cari juga di uraian tugas</label></div>
-    <div class="g"><h3>Daftar</h3>
+    <div class="g"><h3>Pilih dari daftar</h3>
       <details class="ms" id="m-ins"></details><details class="ms" id="m-frm"></details><details class="ms" id="m-jj"></details>
       <details class="ms" id="m-jab"></details><details class="ms" id="m-mj"></details></div>
-    <div class="g"><h3>Angka</h3>
+    <div class="g"><h3>Kuota, gaji, dan usia</h3>
       <div class="two"><label>Kuota dari<input class="fi" id="smin" type="number" min="0"></label><label>Kuota sampai<input class="fi" id="smax" type="number" min="0"></label></div>
       <div class="two"><label>Gaji dari<input class="fi" id="gfrom" type="number" step="500000"></label><label>Gaji sampai<input class="fi" id="gto" type="number" step="500000"></label></div>
       <label>Usia saya<input class="fi" id="age" type="number" min="15" max="60"></label></div>
-    <div class="g"><h3>Penanda</h3>
+    <div class="g"><h3>Persyaratan khusus</h3>
       <label>STR<select class="fi" id="str"><option value="">Semua</option><option value="1">Wajib</option><option value="0">Tidak wajib / tidak disebut</option></select></label>
       <label>Disabilitas<select class="fi" id="dis"><option value="">Semua</option><option value="1">Ya</option><option value="0">Tidak / tidak disebut</option></select></label></div>
     <div class="g"><button id="reset">Reset filter</button></div>
@@ -156,10 +242,11 @@ h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01e
     </div>
   </div>
   <div id="stat"></div>
-  <div class="list" id="list"></div>
+  <div class="list" id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div><noscript>Aktifkan JavaScript untuk melihat daftar formasi.</noscript></div>
   <div class="pg"><button id="prev">Sebelumnya</button><span id="pn"></span><button id="next">Berikutnya</button></div>
 </main>
 </div>
+<footer class="ft"><p>Informasi ini membantu pencarian formasi dan bukan pengganti pengumuman resmi. Periksa kembali persyaratan di portal seleksi CASN sebelum mendaftar.</p></footer>
 
 <script>
 const $=s=>document.querySelector(s), PS=40;
@@ -167,6 +254,15 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const nc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s/(-])\w/g,m=>m.toUpperCase()):s;
 const jt=n=>(n/1e6).toFixed(2).replace('.',',').replace(/,?0+$/,'');
 const pay=r=>{const v=[r[11],r[12]].filter(x=>x!=null);return v.length?`Rp ${v.map(jt).join('–')} jt`:'Tidak tercantum'};
+const fmt=n=>n.toLocaleString('id-ID');
+const IC={
+  ins:'<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 10h5a1 1 0 0 1 1 1v10"/><path d="M3 21h18M8 8h2M8 12h2M8 16h2"/>',
+  pay:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
+  age:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  edu:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
+  frm:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'
+};
+const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 let D,R,L={},view=[],page=0;
 
 // 0 ins,1 frm,2 kode,3 jab,4 grp,5 pen,6 lok,7 dis,8 jml,9 umin,10 umax,11 gmin,12 gmax,13 str,14 dsc
@@ -203,21 +299,21 @@ function apply(){
   const smin=n('smin'),smax=n('smax'),gf=n('gfrom'),gt=n('gto'),age=n('age'),str=$('#str').value,dis=$('#dis').value;
   view=R.filter(r=>(!sI.size||sI.has(''+r[0]))&&(!sF.size||sF.has(''+r[1]))&&(!sJ.size||sJ.has(''+r[3]))&&(!jg||jg[r[4]])&&(!mg||mg[r[5]])
     &&(!lk||lk[r[6]])&&(!pn||pn[r[5]])&&(!kd||r[2].toLowerCase().includes(kd))
-    &&(smin==null||r[8]>=smin)&&(smax==null||r[8]<=smax)&&(gf==null||(r[12]??0)>=gf)&&(gt==null||(r[11]??0)<=gt)
+    &&(smin==null||r[8]>=smin)&&(smax==null||r[8]<=smax)&&(gf==null||(r[12]??0)>=gf)&&(gt==null||(r[11]!=null&&r[11]<=gt))
     &&(age==null||(r[9]<=age&&age<=r[10]))&&(str===''||r[13]==str)&&(dis===''||r[7]==dis)
     &&(!kw.length||(any?kw.some(k=>hit(k,r)):kw.every(k=>hit(k,r))))&&!ex.some(k=>hit(k,r)));
   const sk=$('#sort').value, dir=$('#dir').value==='asc'?1:-1;
   const num={jml:8,gmax:12,gmin:11,umax:10}[sk];
   if(num!==undefined)view.sort((a,b)=>dir*((a[num]||0)-(b[num]||0)));
   else{const t=sk==='jab'?L.jab:L.ins,c=sk==='jab'?3:0;view.sort((a,b)=>dir*(t[a[c]]<t[b[c]]?-1:t[a[c]]>t[b[c]]?1:0))}
-  page=0;render();stats();save();$('#done').textContent=`Lihat ${view.length.toLocaleString('id-ID')} formasi`;
-  const a=[...document.querySelectorAll('#fw .fi')].filter(e=>e.type==='checkbox'?e.checked:e.value!==e.options?.[0]?.value&&e.value!=='').length+Object.values(MS).filter(m=>m.sel.size).length;
+  page=0;render();stats();save();$('#done').textContent=`Lihat ${fmt(view.length)} formasi`;
+  const a=[...document.querySelectorAll('#fw .fi'),$('#q')].filter(e=>e.type==='checkbox'?e.checked:e.value!==(e.options?e.options[0].value:'')).length+Object.values(MS).filter(m=>m.sel.size).length;
   $('#reset').textContent=a?`Reset ${a} filter`:'Reset filter';
   $('#fw>summary').textContent=a?`Filter (${a})`:'Filter';
 }
 
 function stats(){
-  const fmt=n=>n.toLocaleString('id-ID'), rj=n=>n==null?'–':`Rp ${jt(n)} jt`;
+  const rj=n=>n==null?'–':`Rp ${jt(n)} jt`;
   let lo=null,hi=null,sw=0,sk=0,str=0,tot=0;
   const A=[new Map(),new Map(),new Map(),new Map()], add=(m,k,v)=>m.set(k,(m.get(k)||0)+v);
   for(const r of view){tot+=r[8];if(r[13])str+=r[8];
@@ -246,21 +342,22 @@ function load(){const p=new URLSearchParams(location.hash.slice(1));
   for(const[k,m]of Object.entries(MS)){try{JSON.parse(p.get('m-'+k)||'[]').forEach(v=>m.sel.add(String(v)))}catch{}m.sync();m.draw()}}
 
 function render(){
-  const pages=Math.max(1,Math.ceil(view.length/PS)), fmt=n=>n.toLocaleString('id-ID');
-  $('#sum').innerHTML=`<b>${fmt(view.length)}</b> formasi dengan <b>${fmt(view.reduce((s,r)=>s+r[8],0))}</b> kuota`;
+  const pages=Math.max(1,Math.ceil(view.length/PS));
+  $('#sum').innerHTML=`Menampilkan <b>${fmt(view.length)}</b> formasi dengan total <b>${fmt(view.reduce((s,r)=>s+r[8],0))}</b> kuota.`;
   $('#list').innerHTML=view.slice(page*PS,page*PS+PS).map(r=>{
-    const t=[r[13]?'Wajib STR':'',r[7]?'Disabilitas':''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-    return `<article class="r"><div class="n"><b style="--f:${String(r[8]).length>4?19:String(r[8]).length>3?23:28}">${r[8]}</b><span>kuota</span></div><div>
-      <h2>${esc(nc(D.jab[r[3]]))}</h2><p class="i">${esc(D.ins[r[0]])}</p>
-      <dl class="k"><div><dt>Gaji</dt><dd>${pay(r)}</dd></div><div><dt>Usia</dt><dd>${r[9]}–${r[10]}</dd></div>
-      <div><dt>Jenjang</dt><dd>${esc(D.grp[r[4]].replaceAll(' | ',', ')||'Tidak tercantum')}</dd></div>
-      <div><dt>Formasi</dt><dd>${esc(nc(D.frm[r[1]]))}</dd></div></dl>
+    const t=[r[13]?'<span class="str">Wajib STR</span>':'',r[7]?'<span class="dis">Disabilitas</span>':''].join('');
+    const qn=fmt(r[8]), f=qn.length>5?20:qn.length>4?25:32;
+    return `<article class="r"><div class="q"><b style="--f:${f}">${qn}</b><span>kuota</span></div><div class="bd">
+      <h2>${esc(nc(D.jab[r[3]]))}</h2><p class="i">${ico('ins')}<span>${esc(D.ins[r[0]])}</span></p>
+      <dl class="k"><div>${ico('pay')}<dt>Gaji</dt><dd>${pay(r)}</dd></div><div>${ico('age')}<dt>Usia</dt><dd>${r[9]}–${r[10]} tahun</dd></div>
+      <div>${ico('edu')}<dt>Jenjang</dt><dd>${esc(D.grp[r[4]].replaceAll(' | ',', ')||'Tidak tercantum')}</dd></div>
+      <div>${ico('frm')}<dt>Formasi</dt><dd>${esc(nc(D.frm[r[1]]))}</dd></div></dl>
       ${t?`<div class="t">${t}</div>`:''}
-      <details class="d"><summary>Detail</summary>
+      <details class="d"><summary>Lokasi, prodi, dan uraian tugas</summary>
         <h4>Lokasi</h4><p>${esc(D.lok[r[6]].replaceAll(' | ',' › '))}</p>
-        <h4>Prodi</h4><div class="pr">${D.pen[r[5]].split(' | ').filter(Boolean).map(p=>`<span>${esc(p)}</span>`).join('')||'–'}</div>
-        <h4>Tugas</h4><p>${esc(D.dsc[r[14]])||'–'}</p><h4>Kode jabatan</h4><p>${esc(r[2])}</p></details></div></article>`}).join('')
-    ||'<div class="em">Tidak ada formasi yang cocok.</div>';
+        <h4>Program studi</h4><div class="pr">${D.pen[r[5]].split(' | ').filter(Boolean).map(p=>`<span>${esc(p)}</span>`).join('')||'–'}</div>
+        <h4>Uraian tugas</h4><p>${esc(D.dsc[r[14]])||'–'}</p><h4>Kode jabatan</h4><p>${esc(r[2])}</p></details></div></article>`}).join('')
+    ||'<div class="em"><b>Tidak ada formasi yang cocok</b><p>Longgarkan satu atau dua filter, atau cari dengan kata yang lebih umum.</p><button type="button" data-reset>Reset filter</button></div>';
   $('#pn').textContent=`Halaman ${page+1} dari ${pages}`;
   $('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
 }
@@ -280,14 +377,21 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   ms('mj','Prodi',tok(d.pen,cp));
   $('#meta').textContent=`Seleksi CASN Nasional, data per ${new Date(d.scraped_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
   load();apply();
-}).catch(e=>$('#meta').textContent='data.json gagal dimuat. Buka lewat server http, bukan file://. '+e);
+}).catch(e=>{
+  console.error('data.json gagal dimuat. Buka lewat server http, bukan file://.',e);
+  $('#meta').textContent='Data belum bisa dimuat';
+  $('#list').innerHTML='<div class="em"><b>Data belum bisa dimuat</b><p>Muat ulang halaman, atau coba lagi beberapa saat lagi.</p></div>';
+});
 
 if(matchMedia('(min-width:860px)').matches)$('#fw').open=true;
 const mob=matchMedia('(max-width:859px)'),fo=()=>document.body.classList.toggle('fo',$('#fw').open&&mob.matches);
 $('#fw').addEventListener('toggle',fo);mob.addEventListener('change',fo);
 $('#done').onclick=()=>{$('#fw').open=false};
 document.querySelectorAll('.fi').forEach(e=>e.addEventListener(e.tagName==='INPUT'&&e.type!=='checkbox'?'input':'change',deb));
-$('#reset').onclick=()=>{document.querySelectorAll('#fw .fi').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});
+$('#sort').addEventListener('change',()=>{$('#dir').value=['jab','ins'].includes($('#sort').value)?'asc':'desc'});
+$('.try').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.dataset.q;apply()}});
+$('#list').addEventListener('click',e=>{if(e.target.closest('[data-reset]'))$('#reset').click()});
+$('#reset').onclick=()=>{[...document.querySelectorAll('#fw .fi'),$('#q')].forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});
   Object.values(MS).forEach(m=>m.reset());apply()};
 $('#prev').onclick=()=>{page--;render();$('.top').scrollIntoView()};
 $('#next').onclick=()=>{page++;render();$('.top').scrollIntoView()};

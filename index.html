@@ -215,6 +215,7 @@ h2{margin:0;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.015
       <label>Kecualikan kata<input class="fi" id="ex" placeholder="mis. dosen"></label>
       <label>Lokasi<input class="fi" id="lok" placeholder="mis. Semarang"></label>
       <label>Program studi<input class="fi" id="pen" placeholder="mis. informatika"></label>
+      <label class="c"><input class="fi" type="checkbox" id="penx"> Kata persis (bukan sebagian kata)</label>
       <label>Kode jabatan<input class="fi" id="kode"></label>
       <label class="c"><input class="fi" type="checkbox" id="desc"> Cari juga di uraian tugas</label></div>
     <div class="g"><h3>Pilih dari daftar</h3>
@@ -269,6 +270,8 @@ let D,R,L={},view=[],page=0;
 const terms=v=>v.toLowerCase().split(/\s+/).filter(Boolean);
 const flag=(tbl,ts)=>{if(!ts.length)return null;const f=new Uint8Array(tbl.length);
   for(let i=0;i<tbl.length;i++){const x=tbl[i];f[i]=ts.every(t=>x.includes(t))?1:0}return f};
+const wflag=(tbl,ts)=>{if(!ts.length)return null;const f=new Uint8Array(tbl.length);
+  for(let i=0;i<tbl.length;i++){const w=new Set(tbl[i].split(/[^\p{L}\p{N}]+/u));f[i]=ts.every(t=>w.has(t))?1:0}return f};
 const MS={},EX={};let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(apply,150)};
 
 function ms(key,title,items){
@@ -290,7 +293,8 @@ function apply(){
   const mk=t=>({j:flag(L.jab,[t]),i:flag(L.ins,[t]),d:dsc?flag(L.dsc,[t]):null});
   const kw=terms($('#q').value).map(mk), ex=terms($('#ex').value).map(mk);
   const hit=(k,r)=>k.j[r[3]]||k.i[r[0]]||(k.d&&k.d[r[14]]);
-  const lk=flag(L.lok,terms($('#lok').value)), pn=flag(L.pen,terms($('#pen').value));
+  const lk=flag(L.lok,terms($('#lok').value)),
+    pn=$('#penx').checked?wflag(L.pen,$('#pen').value.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)):flag(L.pen,terms($('#pen').value));
   const kd=$('#kode').value.trim().toLowerCase();
   const sI=MS.ins.sel,sF=MS.frm.sel,sJ=MS.jab.sel,sL=MS.jj.sel,sM=MS.mj.sel;
   const jg=sL.size?D.grp.map(g=>g.split(' | ').some(t=>sL.has(t))?1:0):null;
@@ -362,7 +366,27 @@ function render(){
   $('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
 }
 
-fetch('data.json').then(r=>r.json()).then(d=>{
+// Data contoh: dipakai hanya bila data.json tidak ditemukan. Bukan data resmi.
+const SAMPLE={sample:true,scraped_at:"2026-12-02",
+  ins:["Badan Pusat Statistik","Kementerian Kesehatan","Universitas Diponegoro","Kementerian Keuangan","Pemerintah Kota Semarang"],
+  frm:["CPNS UMUM","CPNS PENYANDANG DISABILITAS","PPPK TENAGA TEKNIS"],
+  jab:["STATISTISI AHLI PERTAMA","DOSEN","ANALIS KEBIJAKAN AHLI PERTAMA","PERAWAT TERAMPIL","PRANATA KOMPUTER AHLI PERTAMA","ANALIS KEUANGAN PUSAT DAN DAERAH AHLI PERTAMA"],
+  grp:["S1","D3","S2 | S3","S1 | D4"],
+  pen:["Statistika | Matematika | Ilmu Komputer","Keperawatan","Teknik Informatika | Sistem Informasi | Ilmu Komputer","Ilmu Ekonomi | Akuntansi | Manajemen","Ilmu Administrasi Publik | Ilmu Pemerintahan"],
+  lok:["Jawa Tengah | Kota Semarang","DKI Jakarta | Jakarta Pusat","Jawa Tengah | Kabupaten Banyumas","Jawa Timur | Kota Surabaya","Jawa Barat | Kota Bandung"],
+  dsc:["Mengolah, menganalisis, dan menyajikan data statistik.","Melaksanakan pengajaran, penelitian, dan pengabdian kepada masyarakat.","Menyusun telaah dan rekomendasi kebijakan publik.","Memberikan asuhan keperawatan dasar kepada pasien.","Mengelola sistem informasi dan infrastruktur komputer.","Menganalisis anggaran dan pengelolaan keuangan pusat dan daerah."],
+  rows:[
+    [0,0,"CONTOH-001",0,0,0,1,0,420,18,35,2785700,5182400,0,0],
+    [2,0,"CONTOH-002",1,2,0,0,0,35,20,40,3191300,6000000,0,1],
+    [3,0,"CONTOH-003",5,0,3,1,0,1250,18,35,2785700,5182400,0,5],
+    [1,0,"CONTOH-004",3,1,1,2,0,310,18,35,2500000,4800000,1,3],
+    [4,2,"CONTOH-005",2,0,4,0,0,18,20,45,2785700,5182400,0,2],
+    [0,1,"CONTOH-006",0,0,0,3,1,12,18,40,2785700,5182400,0,0],
+    [3,0,"CONTOH-007",4,3,2,4,0,95,18,35,null,null,0,4],
+    [1,0,"CONTOH-008",3,1,1,4,0,1840,18,35,2500000,4800000,1,3]
+  ]};
+
+fetch('data.json').then(r=>r.json()).catch(()=>SAMPLE).then(d=>{
   D=d;R=d.rows;
   for(const k of ['ins','frm','jab','pen','lok','dsc'])L[k]=d[k].map(x=>x.toLowerCase());
   const tally=ix=>R.reduce((m,r)=>(m[r[ix]]=(m[r[ix]]||0)+1,m),{});
@@ -375,7 +399,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   ms('jj','Jenjang',tok(d.grp,cg));
   ms('jab','Jabatan',byLabel(d.jab.map((t,i)=>[i,nc(t),cj[i]||0])));
   ms('mj','Prodi',tok(d.pen,cp));
-  $('#meta').textContent=`Seleksi CASN Nasional, data per ${new Date(d.scraped_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
+  $('#meta').textContent=d.sample?'Data contoh untuk pratinjau, bukan data resmi':`Seleksi CASN Nasional, data per ${new Date(d.scraped_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
   load();apply();
 }).catch(e=>{
   console.error('data.json gagal dimuat. Buka lewat server http, bukan file://.',e);
@@ -383,9 +407,10 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   $('#list').innerHTML='<div class="em"><b>Data belum bisa dimuat</b><p>Muat ulang halaman, atau coba lagi beberapa saat lagi.</p></div>';
 });
 
-if(matchMedia('(min-width:860px)').matches)$('#fw').open=true;
+
 const mob=matchMedia('(max-width:859px)'),fo=()=>document.body.classList.toggle('fo',$('#fw').open&&mob.matches);
-$('#fw').addEventListener('toggle',fo);mob.addEventListener('change',fo);
+$('#fw').open=!mob.matches;fo();
+$('#fw').addEventListener('toggle',fo);mob.addEventListener('change',()=>{$('#fw').open=!mob.matches;fo()});
 $('#done').onclick=()=>{$('#fw').open=false};
 document.querySelectorAll('.fi').forEach(e=>e.addEventListener(e.tagName==='INPUT'&&e.type!=='checkbox'?'input':'change',deb));
 $('#sort').addEventListener('change',()=>{$('#dir').value=['jab','ins'].includes($('#sort').value)?'asc':'desc'});

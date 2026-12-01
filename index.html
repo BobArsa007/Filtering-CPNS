@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASN 2026 Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--sf:#fff;--tx:#14233a;--mu:#5b6b82;--ln:#d9e0ea;--pr:#12305a;--ac:#1a5fd0;--go:#f5b53a;--tg:#e7edf6;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1420;--sf:#142034;--tx:#e6ecf5;--mu:#92a2ba;--ln:#24344d;--pr:#16355f;--ac:#7fb0ff;--tg:#1f2f48}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Public Sans",system-ui,sans-serif}
+h1,h2,.n b,#sum{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.hd{background:var(--pr);color:#fff}
+.hi{max-width:1180px;margin:0 auto;padding:30px 16px 32px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:42px;line-height:1;font-weight:800;letter-spacing:-.035em}
+#meta{margin:8px 0 0;font-size:13px;opacity:.75}
+#sum{font-size:18px;font-weight:500;text-align:right}
+#sum b{font-size:32px;font-weight:800;color:var(--go);letter-spacing:-.02em}
+.w{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:2px 16px}
+#fw>summary{display:none}
+.g{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--ln)}
+.g:first-of-type{border-top:0}
+.g h3{margin:0;font-size:13px;font-weight:600}
+label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mu)}
+label.c{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;color:var(--tx)}
+input:not([type=checkbox]),select{width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:var(--tx)}
+input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
+button{font:inherit;font-weight:500;padding:8px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#reset{width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mu{margin:0;font-size:12px;color:var(--mu)}
+.ms{border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.ms>summary{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;cursor:pointer;font-size:14px;list-style:none}
+.ms>summary::-webkit-details-marker{display:none}
+.ms em{font-style:normal;font-size:13px;color:var(--mu)}.ms em.on{color:var(--ac);font-weight:600}
+.ms>input:not([type=checkbox]){width:calc(100% - 20px);margin:0 10px 6px;background:var(--sf)}
+.ms>div{max-height:220px;overflow:auto;padding:0 10px 8px}
+.ms label.c{padding:3px 0;font-size:13px;align-items:flex-start}
+.ms label.c span{flex:1}.ms small{color:var(--mu)}
+.top{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.top label{min-width:150px}
+.list{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.r:hover{border-color:var(--ac)}
+.n{display:grid;place-content:center;align-self:start;height:72px;border-radius:12px;background:var(--pr);color:#fff;text-align:center;line-height:1}
+.n b{font-weight:800;letter-spacing:-.03em;color:var(--go)}
+.n span{margin-top:4px;font-size:11px;opacity:.8}
+h2{margin:0;font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.i{margin:2px 0 12px;color:var(--mu);font-size:14px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
+.k dt{font-size:12px;color:var(--mu)}
+.k dd{margin:0;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.t,.pr{display:flex;flex-wrap:wrap;gap:6px}
+.t{margin-top:12px}
+.t span,.pr span{background:var(--tg);border-radius:6px;padding:2px 8px;font-size:12px}
+.d{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
+.d summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14px;list-style:none}
+.d summary::-webkit-details-marker{display:none}
+.d summary::after{content:" +"}.d[open] summary::after{content:" \2212"}
+.d h4{margin:14px 0 4px;font-size:12px;font-weight:500;color:var(--mu)}
+.d p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.em{padding:40px 16px;text-align:center;color:var(--mu)}
+.pg{display:flex;gap:14px;align-items:center;justify-content:center;margin:22px 0;color:var(--mu);font-size:13px}
+@media(max-width:859px){
+  .w{grid-template-columns:1fr;gap:16px}
+  aside{position:static;max-height:none}
+  #fw>summary{display:block;list-style:none;cursor:pointer;padding:12px 0;font-weight:600}
+  #sum{text-align:left}
+}
+@media(max-width:480px){.r{grid-template-columns:56px minmax(0,1fr);gap:12px}.n{height:56px}.top,.top label{width:100%}}
+</style>
+</style>
+</head>
+<body>
+<header class="hd"><div class="hi"><div><h1>CASN 2026</h1><p id="meta">Memuat data…</p></div><div id="sum"></div></div></header>
+<div class="w">
+<aside>
+  <details id="fw"><summary>Filter</summary>
+    <div class="g"><h3>Cari</h3>
+      <label>Jabatan atau instansi<input class="fi" id="q" placeholder="mis. statistisi"></label>
+      <label>Pencocokan<select class="fi" id="mode"><option value="all">Semua kata</option><option value="any">Salah satu kata</option></select></label>
+      <label>Kecualikan kata<input class="fi" id="ex" placeholder="mis. dosen"></label>
+      <label>Lokasi<input class="fi" id="lok" placeholder="mis. Semarang"></label>
+      <label>Ketik prodi<input class="fi" id="pen" placeholder="mis. informatika"></label>
+      <label>Kode jabatan<input class="fi" id="kode"></label>
+      <label class="c"><input class="fi" type="checkbox" id="desc"> Cari juga di uraian tugas</label></div>
+    <div class="g"><h3>Daftar</h3>
+      <details class="ms" id="m-ins"></details><details class="ms" id="m-frm"></details><details class="ms" id="m-jj"></details>
+      <details class="ms" id="m-jab"></details><details class="ms" id="m-mj"></details></div>
+    <div class="g"><h3>Angka</h3>
+      <div class="two"><label>Kuota dari<input class="fi" id="smin" type="number" min="0"></label><label>Kuota sampai<input class="fi" id="smax" type="number" min="0"></label></div>
+      <div class="two"><label>Gaji dari<input class="fi" id="gfrom" type="number" step="500000"></label><label>Gaji sampai<input class="fi" id="gto" type="number" step="500000"></label></div>
+      <label>Usia saya<input class="fi" id="age" type="number" min="15" max="60"></label></div>
+    <div class="g"><h3>Penanda</h3>
+      <label>STR<select class="fi" id="str"><option value="">Semua</option><option value="1">Wajib</option><option value="0">Tidak wajib / tidak disebut</option></select></label>
+      <label>Disabilitas<select class="fi" id="dis"><option value="">Semua</option><option value="1">Ya</option><option value="0">Tidak / tidak disebut</option></select></label></div>
+    <div class="g"><button id="reset">Reset filter</button></div>
+  </details>
+</aside>
+<main>
+  <div class="top">
+    <label>Urutkan<select class="fi" id="sort">
+      <option value="jml">Kuota</option><option value="gmax">Gaji tertinggi</option><option value="gmin">Gaji terendah</option>
+      <option value="umax">Usia maksimal</option><option value="jab">Nama jabatan</option><option value="ins">Nama instansi</option></select></label>
+    <label>Arah<select class="fi" id="dir"><option value="desc">Menurun</option><option value="asc">Menaik</option></select></label>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="pg"><button id="prev">Sebelumnya</button><span id="pn"></span><button id="next">Berikutnya</button></div>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), PS=40;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s/(-])\w/g,m=>m.toUpperCase()):s;
+const jt=n=>(n/1e6).toFixed(2).replace('.',',').replace(/,?0+$/,'');
+const pay=r=>{const v=[r[11],r[12]].filter(x=>x!=null);return v.length?`Rp ${v.map(jt).join('–')} jt`:'Tidak tercantum'};
+let D,R,L={},view=[],page=0;
+
+// 0 ins,1 frm,2 kode,3 jab,4 grp,5 pen,6 lok,7 dis,8 jml,9 umin,10 umax,11 gmin,12 gmax,13 str,14 dsc
+const terms=v=>v.toLowerCase().split(/\s+/).filter(Boolean);
+const flag=(tbl,ts)=>{if(!ts.length)return null;const f=new Uint8Array(tbl.length);
+  for(let i=0;i<tbl.length;i++){const x=tbl[i];f[i]=ts.every(t=>x.includes(t))?1:0}return f};
+const MS={};let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(apply,150)};
+
+function ms(key,title,items){
+  const el=$('#m-'+key),sel=new Set();
+  el.innerHTML=`<summary>${title}<em>Semua</em></summary><input placeholder="Cari ${title.toLowerCase()}"><div></div>`;
+  const q=el.querySelector('input'),box=el.querySelector('div'),em=el.querySelector('em');
+  const draw=()=>{const ts=terms(q.value),m=items.filter(i=>ts.every(t=>i[1].toLowerCase().includes(t)));
+    box.innerHTML=m.slice(0,150).map(i=>`<label class="c"><input type="checkbox" value="${esc(i[0])}"${sel.has(''+i[0])?' checked':''}><span>${esc(i[1])}</span><small>${i[2]}</small></label>`).join('')
+      +(m.length>150?`<p class="mu">${m.length-150} lainnya. Ketik untuk menyaring.</p>`:'')||'<p class="mu">Tidak ditemukan.</p>'};
+  const sync=()=>{em.textContent=sel.size?`${sel.size} dipilih`:'Semua';em.className=sel.size?'on':''};
+  q.oninput=draw;
+  box.onchange=e=>{e.target.checked?sel.add(e.target.value):sel.delete(e.target.value);sync();apply()};
+  MS[key]={sel,draw,sync,reset(){sel.clear();q.value='';sync();draw()}};
+  draw();
+}
+
+function apply(){
+  const dsc=$('#desc').checked, any=$('#mode').value==='any';
+  const mk=t=>({j:flag(L.jab,[t]),i:flag(L.ins,[t]),d:dsc?flag(L.dsc,[t]):null});
+  const kw=terms($('#q').value).map(mk), ex=terms($('#ex').value).map(mk);
+  const hit=(k,r)=>k.j[r[3]]||k.i[r[0]]||(k.d&&k.d[r[14]]);
+  const lk=flag(L.lok,terms($('#lok').value)), pn=flag(L.pen,terms($('#pen').value));
+  const kd=$('#kode').value.trim().toLowerCase();
+  const sI=MS.ins.sel,sF=MS.frm.sel,sJ=MS.jab.sel,sL=MS.jj.sel,sM=MS.mj.sel;
+  const jg=sL.size?D.grp.map(g=>g.split(' | ').some(t=>sL.has(t))?1:0):null;
+  const mg=sM.size?D.pen.map(p=>p.split(' | ').some(t=>sM.has(t))?1:0):null;
+  const n=id=>$('#'+id).value===''?null:+$('#'+id).value;
+  const smin=n('smin'),smax=n('smax'),gf=n('gfrom'),gt=n('gto'),age=n('age'),str=$('#str').value,dis=$('#dis').value;
+  view=R.filter(r=>(!sI.size||sI.has(''+r[0]))&&(!sF.size||sF.has(''+r[1]))&&(!sJ.size||sJ.has(''+r[3]))&&(!jg||jg[r[4]])&&(!mg||mg[r[5]])
+    &&(!lk||lk[r[6]])&&(!pn||pn[r[5]])&&(!kd||r[2].toLowerCase().includes(kd))
+    &&(smin==null||r[8]>=smin)&&(smax==null||r[8]<=smax)&&(gf==null||(r[12]??0)>=gf)&&(gt==null||(r[11]??0)<=gt)
+    &&(age==null||(r[9]<=age&&age<=r[10]))&&(str===''||r[13]==str)&&(dis===''||r[7]==dis)
+    &&(!kw.length||(any?kw.some(k=>hit(k,r)):kw.every(k=>hit(k,r))))&&!ex.some(k=>hit(k,r)));
+  const sk=$('#sort').value, dir=$('#dir').value==='asc'?1:-1;
+  const num={jml:8,gmax:12,gmin:11,umax:10}[sk];
+  if(num!==undefined)view.sort((a,b)=>dir*((a[num]||0)-(b[num]||0)));
+  else{const t=sk==='jab'?L.jab:L.ins,c=sk==='jab'?3:0;view.sort((a,b)=>dir*(t[a[c]]<t[b[c]]?-1:t[a[c]]>t[b[c]]?1:0))}
+  page=0;render();save();
+  const a=[...document.querySelectorAll('#fw .fi')].filter(e=>e.type==='checkbox'?e.checked:e.value!==e.options?.[0]?.value&&e.value!=='').length+Object.values(MS).filter(m=>m.sel.size).length;
+  $('#reset').textContent=a?`Reset ${a} filter`:'Reset filter';
+  $('#fw>summary').textContent=a?`Filter (${a})`:'Filter';
+}
+
+function save(){const p=new URLSearchParams();
+  document.querySelectorAll('.fi').forEach(e=>{const v=e.type==='checkbox'?(e.checked?'1':''):e.value;if(v)p.set(e.id,v)});
+  for(const[k,m]of Object.entries(MS))if(m.sel.size)p.set('m-'+k,JSON.stringify([...m.sel]));
+  const h=p.toString();history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
+function load(){const p=new URLSearchParams(location.hash.slice(1));
+  document.querySelectorAll('.fi').forEach(e=>{const v=p.get(e.id);if(v!=null){e.type==='checkbox'?e.checked=true:e.value=v}});
+  for(const[k,m]of Object.entries(MS)){try{JSON.parse(p.get('m-'+k)||'[]').forEach(v=>m.sel.add(String(v)))}catch{}m.sync();m.draw()}}
+
+function render(){
+  const pages=Math.max(1,Math.ceil(view.length/PS)), fmt=n=>n.toLocaleString('id-ID');
+  $('#sum').innerHTML=`<b>${fmt(view.length)}</b> formasi dengan <b>${fmt(view.reduce((s,r)=>s+r[8],0))}</b> kuota`;
+  $('#list').innerHTML=view.slice(page*PS,page*PS+PS).map(r=>{
+    const t=[r[13]?'Wajib STR':'',r[7]?'Disabilitas':''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+    return `<article class="r"><div class="n"><b style="font-size:${String(r[8]).length>4?19:String(r[8]).length>3?23:28}px">${r[8]}</b><span>kuota</span></div><div>
+      <h2>${esc(nc(D.jab[r[3]]))}</h2><p class="i">${esc(D.ins[r[0]])}</p>
+      <dl class="k"><div><dt>Gaji</dt><dd>${pay(r)}</dd></div><div><dt>Usia</dt><dd>${r[9]}–${r[10]}</dd></div>
+      <div><dt>Jenjang</dt><dd>${esc(D.grp[r[4]].replaceAll(' | ',', ')||'Tidak tercantum')}</dd></div>
+      <div><dt>Formasi</dt><dd>${esc(nc(D.frm[r[1]]))}</dd></div></dl>
+      ${t?`<div class="t">${t}</div>`:''}
+      <details class="d"><summary>Detail</summary>
+        <h4>Lokasi</h4><p>${esc(D.lok[r[6]].replaceAll(' | ',' › '))}</p>
+        <h4>Prodi</h4><div class="pr">${D.pen[r[5]].split(' | ').filter(Boolean).map(p=>`<span>${esc(p)}</span>`).join('')||'–'}</div>
+        <h4>Tugas</h4><p>${esc(D.dsc[r[14]])||'–'}</p><h4>Kode jabatan</h4><p>${esc(r[2])}</p></details></div></article>`}).join('')
+    ||'<div class="em">Tidak ada formasi yang cocok.</div>';
+  $('#pn').textContent=`Halaman ${page+1} dari ${pages}`;
+  $('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
+}
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;R=d.rows;
+  for(const k of ['ins','frm','jab','pen','lok','dsc'])L[k]=d[k].map(x=>x.toLowerCase());
+  const tally=ix=>R.reduce((m,r)=>(m[r[ix]]=(m[r[ix]]||0)+1,m),{});
+  const ci=tally(0),cf=tally(1),cj=tally(3),cg=tally(4),cp=tally(5);
+  const byLabel=a=>a.sort((x,y)=>x[1].localeCompare(y[1]));
+  const tok=(tbl,c)=>{const m={};tbl.forEach((x,i)=>x.split(' | ').filter(Boolean).forEach(t=>m[t]=(m[t]||0)+(c[i]||0)));
+    return byLabel(Object.entries(m).map(([t,n])=>[t,t,n]))};
+  ms('ins','Instansi',byLabel(d.ins.map((t,i)=>[i,t,ci[i]||0])));
+  ms('frm','Formasi',byLabel(d.frm.map((t,i)=>[i,nc(t),cf[i]||0])));
+  ms('jj','Jenjang',tok(d.grp,cg));
+  ms('jab','Jabatan',byLabel(d.jab.map((t,i)=>[i,nc(t),cj[i]||0])));
+  ms('mj','Prodi',tok(d.pen,cp));
+  $('#meta').textContent=`Seleksi CASN Nasional, data per ${new Date(d.scraped_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
+  load();apply();
+}).catch(e=>$('#meta').textContent='data.json gagal dimuat. Buka lewat server http, bukan file://. '+e);
+
+if(matchMedia('(min-width:860px)').matches)$('#fw').open=true;
+document.querySelectorAll('.fi').forEach(e=>e.addEventListener(e.tagName==='INPUT'&&e.type!=='checkbox'?'input':'change',deb));
+$('#reset').onclick=()=>{document.querySelectorAll('#fw .fi').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});
+  Object.values(MS).forEach(m=>m.reset());apply()};
+$('#prev').onclick=()=>{page--;render();$('.top').scrollIntoView()};
+$('#next').onclick=()=>{page++;render();$('.top').scrollIntoView()};
+</script>
+</body>
+</html>
